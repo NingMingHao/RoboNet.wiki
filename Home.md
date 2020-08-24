@@ -1,4 +1,4 @@
-​      本wiki将介绍DM战队2020赛季感知部分算法，首先第一部分将简要介绍哨岗感知部分，第二部分将介绍车载感知部分。
+      本wiki将介绍DM战队2020赛季感知部分算法，首先第一部分将简要介绍哨岗感知部分，第二部分将介绍车载感知部分。
 
 ## 第一部分 哨岗感知
 
@@ -18,7 +18,7 @@
 
  
 
-​      设![img](pics/clip_image003.png)为相机坐标系，其中![img](pics/clip_image005.png)为相机的光心。![img](pics/clip_image007.png)轴方向为相机正方向，![img](pics/clip_image009.png)轴方向位于相机右侧，![img](pics/clip_image011.png)轴垂直于![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image009.png)轴和![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image007.png)轴，并与![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image009.png)轴和![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image007.png)轴组成右手坐标系。根据小孔成像原理，成像平面上的![img](pics/clip_image017.png)点![img](pics/clip_image019.png)是空间点![img](pics/clip_image021.png)点![img](pics/clip_image023.png)经过光心投影在成像平面上的像点，根据三角形相似原理，可以得到其坐标关系如下式所示：
+​      设![img](pics/clip_image003.png)为相机坐标系，其中![img](pics/clip_image005.png)为相机的光心。![img](pics/clip_image007.png)轴方向为相机正方向，![img](pics/clip_image009.png)轴方向位于相机右侧，![img](pics/clip_image011.png)轴垂直于![img](pics/clip_image009-8256395.png)轴和![img](pics/clip_image007-8256386.png)轴，并与![img](pics/clip_image009-8256384.png)轴和![img](pics/clip_image007-8256375.png)轴组成右手坐标系。根据小孔成像原理，成像平面上的![img](pics/clip_image017.png)点![img](pics/clip_image019.png)是空间点![img](pics/clip_image021.png)点![img](pics/clip_image023.png)经过光心投影在成像平面上的像点，根据三角形相似原理，可以得到其坐标关系如下式所示：
 
 ​                               ![img](pics/clip_image025.png)                                                  
 
@@ -30,7 +30,7 @@
 
 ​                               ![img](pics/clip_image037.png)                           
 
-​      式中![img](pics/clip_image039.png)和![img](pics/clip_image041.png)分别为成像平面坐标系的![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image009.png)轴和![img](pics/clip_image011.png)轴的缩放比例，而![img](pics/clip_image045.png)和![img](pics/clip_image047.png)为成像坐标系坐标原点在图像坐标系上的坐标。
+​      式中![img](pics/clip_image039.png)和![img](pics/clip_image041.png)分别为成像平面坐标系的![img](pics/clip_image009-8256438.png)轴和![img](pics/clip_image011.png)轴的缩放比例，而![img](pics/clip_image045.png)和![img](pics/clip_image047.png)为成像坐标系坐标原点在图像坐标系上的坐标。
 
 ![img](pics/clip_image048.png)
 
@@ -54,7 +54,7 @@
 
 ​      其中矩阵![img](pics/clip_image059.png)为相机内参矩阵，是一个和相机结构、感光传感器相关的参数。在处理相机模型的时候通常认为内参在出厂之后是固定的，不会在相机使用过程中发生变化。
 
-​      考虑到![img](pics/clip_image021.png)是点在相机坐标系下的坐标。由于相机固定位置的随机性，该坐标无法有效表达空间中某点的具体位置。因此需要利用![img](pics/clip_image062.png)点的相机坐标系坐标获取其世界坐标![img](pics/clip_image064.png)。由坐标变换的性质可以知道，![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image021.png)点是![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image064.png)点根据相机在当前世界坐标系下的位姿变换到相机坐标系下的结果。相机的位姿由旋转矩阵![img](pics/clip_image068.png)和平移向量![img](pics/clip_image070.png)来表示，经转换可以得到：
+​      考虑到![img](pics/clip_image021.png)是点在相机坐标系下的坐标。由于相机固定位置的随机性，该坐标无法有效表达空间中某点的具体位置。因此需要利用![img](pics/clip_image062.png)点的相机坐标系坐标获取其世界坐标![img](pics/clip_image064.png)。由坐标变换的性质可以知道，![img](pics/clip_image021-8256735.png)点是![img](pics/clip_image064-8256749.png)点根据相机在当前世界坐标系下的位姿变换到相机坐标系下的结果。相机的位姿由旋转矩阵![img](pics/clip_image068.png)和平移向量![img](pics/clip_image070.png)来表示，经转换可以得到：
 
 ​                  ![img](pics/clip_image072.png)                  
 
@@ -66,7 +66,7 @@
 
 #### 1.2.1 转换矩阵推导
 
-​      本算法实际需要的是将全局视角相机拍摄的场地图片中的某个坐标转换至世界坐标系中。如果相机的内参![img](pics/clip_image059.png)和外参![img](pics/clip_image082.png)已知，那么求解世界坐标就只需要某个维度的信息即可将![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image064.png)的三个变量求解出来，具体转换关系为：
+​      本算法实际需要的是将全局视角相机拍摄的场地图片中的某个坐标转换至世界坐标系中。如果相机的内参![img](pics/clip_image059.png)和外参![img](pics/clip_image082.png)已知，那么求解世界坐标就只需要某个维度的信息即可将![img](pics/clip_image064-8256761.png)的三个变量求解出来，具体转换关系为：
 
 ​                     ![img](pics/clip_image085.png)                     
 
@@ -112,7 +112,9 @@
 
 
 
-​      利用三个点对的位置关系，相机的内参以及畸变系数可以求解出相机的外参，即中的![img](pics/clip_image107.png)和![img](pics/clip_image070.png)。考虑到相机测量的噪声等原因，可以利用多于三个点对来优化求解结果。实际求解过程中使用了OpenCV的内置函数solvePnP，该函数的输入为世界坐标系和图像坐标系的对应点对，利用相机的内参以及畸变系数来解算出相机在世界坐标系下的旋转向量和平移向量，从而可以构建出相机的外参。      从上图可以看到，场地内五个朝上的视觉标签（图中红圈标识）可以利用。以场地左上角为坐标原点，场地长方向为![img](pics/clip_image011.png)轴方向，宽方向为![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image009.png)轴方向，![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image007.png)轴方向垂直于![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image009.png)轴和![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image011.png)轴组成的平面并于其构成右手坐标系，如下图所示：
+​      利用三个点对的位置关系，相机的内参以及畸变系数可以求解出相机的外参，即中的![img](pics/clip_image107.png)和![img](pics/clip_image070.png)。考虑到相机测量的噪声等原因，可以利用多于三个点对来优化求解结果。实际求解过程中使用了OpenCV的内置函数solvePnP，该函数的输入为世界坐标系和图像坐标系的对应点对，利用相机的内参以及畸变系数来解算出相机在世界坐标系下的旋转向量和平移向量，从而可以构建出相机的外参。      
+
+​      从上图可以看到，场地内五个朝上的视觉标签（图中红圈标识）可以利用。以场地左上角为坐标原点，场地长方向为![img](pics/clip_image011.png)轴方向，宽方向为![img](pics/clip_image009-8256703.png)轴方向，![img](pics/clip_image007-8256824.png)轴方向垂直于![img](pics/clip_image009-8256781.png)轴和![img](pics/clip_image011-8256776.png)轴组成的平面并于其构成右手坐标系，如下图所示：
 
 ![img](pics/clip_image114.jpg)
 
@@ -172,7 +174,7 @@
 
 #### 1.3.2 yolov3-tiny神经网络和朝向预测网络
 
-​      机器人的位姿信息为场地坐标系下的![img](pics/clip_image133.png)。其中![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image009.png)和![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image011.png)为机器人底盘中心在场地坐标系下的坐标。![img](pics/clip_image137.png)为机器人头方向与场地![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image009.png)轴所成夹角并沿逆时针递增，该夹角的范围定义在![img](pics/clip_image140.png)。本文使用了三个神经网络来对不同的输出要求的数据集进行处理，这三个神经网络模型的功能分别是：
+​      机器人的位姿信息为场地坐标系下的![img](pics/clip_image133.png)。其中![img](pics/clip_image009-8256863.png)和![img](pics/clip_image011-8256904.png)为机器人底盘中心在场地坐标系下的坐标。![img](pics/clip_image137.png)为机器人头方向与场地![img](pics/clip_image009-8256926.png)轴所成夹角并沿逆时针递增，该夹角的范围定义在![img](pics/clip_image140.png)。本文使用了三个神经网络来对不同的输出要求的数据集进行处理，这三个神经网络模型的功能分别是：
 
 1. 从视觉传感器采集的图像信息中提取机器人的ROI。
 
@@ -230,7 +232,7 @@
 
 ​                  ![img](pics/clip_image175.png)       
 
-​      其中![img](pics/clip_image177.png)，表示预测目标边界框![img](pics/clip_image179.png)中是否真实存在第![img](pics/clip_image181.png)类目标，该值从真实标签中提取。![img](pics/clip_image183.png)表示预测目标边界框![img](pics/clip_image173.png)中存在第![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image181.png)类目标的sigmoid概率。
+​      其中![img](pics/clip_image177.png)，表示预测目标边界框![img](pics/clip_image179.png)中是否真实存在第![img](pics/clip_image181.png)类目标，该值从真实标签中提取。![img](pics/clip_image183.png)表示预测目标边界框![img](pics/clip_image173.png)中存在第![img](pics/clip_image181-8256935.png)类目标的sigmoid概率。
 
 ​      目标定位损失的计算相当于是回归问题，所以使用的是锚框和真实bounding box中真实偏差值和预测偏差值的平方和。同时由于真实bounding box的标记值是位于输入图片上的图像坐标值，而锚框的值是位于特征层上的图像坐标值，为了避免繁杂的尺寸变换并且使得损失函数计算简单，定位损失对这两组偏差值做了相同的映射处理，以保证数值的稳定：
 
@@ -266,7 +268,7 @@
 
 ​                          ![img](pics/clip_image222.png)                    
 
-​      式中![img](pics/clip_image224.png)为经过标定已知的转换矩阵，![img](pics/clip_image226.png)为场地坐标系中特征物在![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image007.png)轴方向的坐标，即物体的实际高度。利用![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image226.png)可以求解出尺度系数![img](pics/clip_image230.png)，从而将![img](pics/clip_image232.png)和![img](pics/clip_image234.png)得到，从而求解出特征物在场地坐标系下的三维坐标。
+​      式中![img](pics/clip_image224.png)为经过标定已知的转换矩阵，![img](pics/clip_image226.png)为场地坐标系中特征物在![img](pics/clip_image007-8256944.png)轴方向的坐标，即物体的实际高度。利用![img](pics/clip_image226-8256952.png)可以求解出尺度系数![img](pics/clip_image230.png)，从而将![img](pics/clip_image232.png)和![img](pics/clip_image234.png)得到，从而求解出特征物在场地坐标系下的三维坐标。
 
  
 
@@ -276,7 +278,7 @@
 
 
 
-​      对于机器人底盘中心来说，在场地坐标系中其在![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image007.png)轴方向的坐标为0（即令底盘平面和场地坐标系的![img](pics/clip_image029.png)平面重合），结合各个特征物和底盘中心的尺寸信息和预测的朝向信息就可以得到机器人底盘中心的世界坐标。这里以灯条特征物为例进行说明，示意图如下图所示：
+​      对于机器人底盘中心来说，在场地坐标系中其在![img](pics/clip_image007-8256961.png)轴方向的坐标为0（即令底盘平面和场地坐标系的![img](pics/clip_image029.png)平面重合），结合各个特征物和底盘中心的尺寸信息和预测的朝向信息就可以得到机器人底盘中心的世界坐标。这里以灯条特征物为例进行说明，示意图如下图所示：
 
  
 
@@ -290,7 +292,7 @@
 
 ![img](pics/clip_image245.png)
 
-上式中![img](pics/clip_image247.png)为灯条与底盘中心在俯视图下的直线距离。根据ROI框可以粗略估计一个机器人的底盘中心位置根据ROI框粗略估计一个机器人的底盘中心位置![img](pics/clip_image249.png)，该点位于第一个神经网络提取得到的机器人ROI的中心偏下部分。在坐标转换方程中设定高度![img](pics/clip_image251.png)，并将底盘中心位置![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image249.png)代入方程左侧的图像坐标，可得在估计的底盘中心位置在世界坐标系下的坐标![img](pics/clip_image254.png)。
+上式中![img](pics/clip_image247.png)为灯条与底盘中心在俯视图下的直线距离。根据ROI框可以粗略估计一个机器人的底盘中心位置根据ROI框粗略估计一个机器人的底盘中心位置![img](pics/clip_image249.png)，该点位于第一个神经网络提取得到的机器人ROI的中心偏下部分。在坐标转换方程中设定高度![img](pics/clip_image251.png)，并将底盘中心位置![img](pics/clip_image249-8256971.png)代入方程左侧的图像坐标，可得在估计的底盘中心位置在世界坐标系下的坐标![img](pics/clip_image254.png)。
 
 ​      从第二个和第三个神经网络中可以得到机器人特征物的图像坐标和机器人实际朝向。将特征物的图像坐标结合特征物的实际高度以及机器人实际朝向可以推算出n个世界坐标系下机器人的底盘中心坐标。以灯条模块为例：
 
@@ -312,21 +314,21 @@
 
 ​              ![img](pics/clip_image277.png)         
 
-​      第一个式子中![img](pics/clip_image279.png)为基于![img](pics/clip_image281.png)时刻状态对![img](pics/clip_image283.png)状态的预测值，即机器人的位姿![img](pics/clip_image285.png)，![img](pics/clip_image287.png)为![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image281.png)时刻状态的最优结果，对应于Kalman滤波器上个状态的状态矩阵。![img](pics/clip_image290.png)为![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image283.png)时刻系统的控制量。![img](pics/clip_image293.png)为状态转移矩阵，由于本文选择的机器人为麦克纳姆轮全向底盘，所以将其运动模型设定为![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image009.png)方向和![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image011.png)方向的匀加速运动来迭代滤波器。![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image293.png)设定如下所示：
+​      第一个式子中![img](pics/clip_image279.png)为基于![img](pics/clip_image281.png)时刻状态对![img](pics/clip_image283.png)状态的预测值，即机器人的位姿![img](pics/clip_image285.png)，![img](pics/clip_image287.png)为![img](pics/clip_image281-8256982.png)时刻状态的最优结果，对应于Kalman滤波器上个状态的状态矩阵。![img](pics/clip_image290.png)为![img](pics/clip_image283-8256992.png)时刻系统的控制量。![img](pics/clip_image293.png)为状态转移矩阵，由于本文选择的机器人为麦克纳姆轮全向底盘，所以将其运动模型设定为![img](pics/clip_image009-8256999.png)方向和![img](pics/clip_image011-8257006.png)方向的匀加速运动来迭代滤波器。![img](pics/clip_image293-8257016.png)设定如下所示：
 
 ​                         ![img](pics/clip_image298.png)
 
-​      其中![img](pics/clip_image300.png)为滤波器的迭代周期，考虑神经网络运行的速度，本文设定![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image300.png)为1，即每1s迭代一次滤波器。![img](pics/clip_image303.png)为控制输入矩阵，考虑匀加速运动的运动方程可以得出。该式表示的是基于![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image281.png)时刻的状态对![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image283.png)时刻状态的预测值，此时输入和机器人相关的位置和朝向参数可以得到一个预测的位置和朝向矩阵。
+​      其中![img](pics/clip_image300.png)为滤波器的迭代周期，考虑神经网络运行的速度，本文设定![img](pics/clip_image300-8257025.png)为1，即每1s迭代一次滤波器。![img](pics/clip_image303.png)为控制输入矩阵，考虑匀加速运动的运动方程可以得出。该式表示的是基于![img](pics/clip_image281-8257039.png)时刻的状态对![img](pics/clip_image283-8257045.png)时刻状态的预测值，此时输入和机器人相关的位置和朝向参数可以得到一个预测的位置和朝向矩阵。
 
-​      第二个式子中![img](pics/clip_image307.png)为基于![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image281.png)时刻的协方差计算![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image283.png)时刻协方差的预测值，而![img](pics/clip_image311.png)为![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image281.png)时刻协方差的最优结果，![img](pics/clip_image314.png)表示的是系统过程噪声协方差。该式是计算![img](pics/clip_image279.png)对应协方差矩阵的预测值。![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image314.png)的设定主要依据滤波器调试结果和经验，本文设定![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image314.png)矩阵如下：
+​      第二个式子中![img](pics/clip_image307.png)为基于![img](pics/clip_image281-8257058.png)时刻的协方差计算![img](pics/clip_image283-8257066.png)时刻协方差的预测值，而![img](pics/clip_image311.png)为![img](pics/clip_image281-8257079.png)时刻协方差的最优结果，![img](pics/clip_image314.png)表示的是系统过程噪声协方差。该式是计算![img](pics/clip_image279.png)对应协方差矩阵的预测值。![img](pics/clip_image314-8257092.png)的设定主要依据滤波器调试结果和经验，本文设定![img](pics/clip_image314-8257097.png)矩阵如下：
 
 ​                      ![img](pics/clip_image319.png)
 
-​      第三个式子中![img](pics/clip_image321.png)为![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image283.png)时刻的Kalman增益，为估计量的方差占总方差的比重。而![img](pics/clip_image324.png)和![img](pics/clip_image068.png)分别为系统的测量矩阵和测量噪声协方差，分别设定如下：
+​      第三个式子中![img](pics/clip_image321.png)为![img](pics/clip_image283-8257108.png)时刻的Kalman增益，为估计量的方差占总方差的比重。而![img](pics/clip_image324.png)和![img](pics/clip_image068.png)分别为系统的测量矩阵和测量噪声协方差，分别设定如下：
 
 ​           ![img](pics/clip_image327.png)
 
-​      第四个式子和第五个式子则是更新![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image283.png)时刻的数据。![img](pics/clip_image330.png)为![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image283.png)时刻系统状态的最优结果，![img](pics/clip_image333.png)为![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image283.png)时刻系统的测量值。![img](pics/clip_image336.png)为![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image283.png)时刻系统最优结果对应的协方差。
+​      第四个式子和第五个式子则是更新![img](pics/clip_image283-8257118.png)时刻的数据。![img](pics/clip_image330.png)为![img](pics/clip_image283-8257125.png)时刻系统状态的最优结果，![img](pics/clip_image333.png)为![img](pics/clip_image283-8257142.png)时刻系统的测量值。![img](pics/clip_image336.png)为![img](pics/clip_image283-8257150.png)时刻系统最优结果对应的协方差。
 
 ​      实际运行时，本文先利用卡尔曼滤波的预测结果和机器人实际测量的位姿计算IOU值，IOU（Intersection Over Union）是衡量两个矩阵交叠情况的指标，其计算公式如下所示：
 
@@ -364,7 +366,7 @@
 
 #### **2.1.1 图片预处理**
 
-​      在CenterNet网络训练前，会对训练图像进行空间变换。会随机对图像进行平移、镜像、旋转、缩放、裁剪处理。这样的处理是为了修正图像采集时造成的系统误差和采集设备带来的随机误差，如成像角度、不同镜头带来的影响。同时然后进行下采样因子为4的下采样，然后随机对图像的亮度，饱和度，对比度进行处理到达锐化图片的效果，对于图中没有图像区域进行了填充。由此得以对图像进行增强，突出图像中的有用信息，扩大物体特征差别，提高识别效果。经过这些处理获得大小为128![img](pics/clip_image343.png)128![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image343.png)3的图像用于训练。如图18为原始图像，经过预处理后可以得到如图19的处理后图像。其中图像进行了平移，翻转，锐化的处理。
+​      在CenterNet网络训练前，会对训练图像进行空间变换。会随机对图像进行平移、镜像、旋转、缩放、裁剪处理。这样的处理是为了修正图像采集时造成的系统误差和采集设备带来的随机误差，如成像角度、不同镜头带来的影响。同时然后进行下采样因子为4的下采样，然后随机对图像的亮度，饱和度，对比度进行处理到达锐化图片的效果，对于图中没有图像区域进行了填充。由此得以对图像进行增强，突出图像中的有用信息，扩大物体特征差别，提高识别效果。经过这些处理获得大小为128![img](pics/clip_image343.png)128![img](pics/clip_image343-8257163.png)3的图像用于训练。如图18为原始图像，经过预处理后可以得到如图19的处理后图像。其中图像进行了平移，翻转，锐化的处理。
 
  
 
@@ -412,7 +414,7 @@
 
 ​      如图20，经过处理后的图片，通过热力图的计算，将目标中心点的为热力图中心的热力图分布在原始图像上。对于每个热力图局部，在中心点的颜色最深，然后向四周颜色逐渐变浅。即说明在中心点处，其热力图的置信度预测值最大，向四周逐渐变小。
 
-​      在检测推理过程中，其寻找中心点的方法是对每个点进行3![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image343.png)3的最大值池化，从而寻找出一定范围内热力图预测值最大的点，该点则会成为检测的目标中心点。
+​      在检测推理过程中，其寻找中心点的方法是对每个点进行3![img](pics/clip_image343-8257196.png)3的最大值池化，从而寻找出一定范围内热力图预测值最大的点，该点则会成为检测的目标中心点。
 
  
 
@@ -434,7 +436,7 @@
 
 （3）中心点偏置
 
-​      由于在预处理中对图像进行了下采样的处理，虽然这样可以缩小图像的尺寸，使其在网络中的计算量更小，但是这样也带来了离散误差。针对COCO数据集，其标签时数据为浮点类型。例如对于一张大小为512![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image343.png)512的图片，经过下采样后为128![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image343.png)128，如果计算其中心点坐标则为（122.5，102.5）。而在预测中，我们是通过热力图来直接预测其中心点，其预测结果必定为整型，如果经过主干网络预测该点对应的是（122，103），如果这样直接映射到原图片的中心点，必然会带来误差，所以在CenterNet加入对中心点偏移的计算。
+​      由于在预处理中对图像进行了下采样的处理，虽然这样可以缩小图像的尺寸，使其在网络中的计算量更小，但是这样也带来了离散误差。针对COCO数据集，其标签时数据为浮点类型。例如对于一张大小为512![img](pics/clip_image343-8257205.png)512的图片，经过下采样后为128![img](pics/clip_image343-8257213.png)128，如果计算其中心点坐标则为（122.5，102.5）。而在预测中，我们是通过热力图来直接预测其中心点，其预测结果必定为整型，如果经过主干网络预测该点对应的是（122，103），如果这样直接映射到原图片的中心点，必然会带来误差，所以在CenterNet加入对中心点偏移的计算。
 
 #### **2.1.4 损失计算**
 
@@ -446,9 +448,9 @@
 
 ​                **![img](pics/clip_image386.png)**                
 
-​      这是一种Focal Loss，其中![img](pics/clip_image388.png)是图片中关键点的数量。当![img](pics/clip_image390.png)时，如果预测到该点是真实关键点，由![img](pics/clip_image392.png)可知，此时损失值就会很小。如果此时预测该点不是真实关键点，即![img](pics/clip_image394.png)接近于0，那么![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image392.png)就会比较大。而![img](pics/clip_image397.png)可以其到一定的矫正作用。当预测值![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image394.png)接近1时，说明该点是一个易于检测的关键点，因此![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image397.png)的值就会比较小，说明主干网络已经学习到了这个点，他所需要的训练比重就比较小。而当![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image394.png)接近于0时，表明网络还需要增大其学习比重，因为其还没有学习到这个中心点，此时![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image397.png)就会比较大。
+​      这是一种Focal Loss，其中![img](pics/clip_image388.png)是图片中关键点的数量。当![img](pics/clip_image390.png)时，如果预测到该点是真实关键点，由![img](pics/clip_image392.png)可知，此时损失值就会很小。如果此时预测该点不是真实关键点，即![img](pics/clip_image394.png)接近于0，那么![img](pics/clip_image392-8257228.png)就会比较大。而![img](pics/clip_image397.png)可以其到一定的矫正作用。当预测值![img](pics/clip_image394-8257233.png)接近1时，说明该点是一个易于检测的关键点，因此![img](pics/clip_image397-8257238.png)的值就会比较小，说明主干网络已经学习到了这个点，他所需要的训练比重就比较小。而当![img](pics/clip_image394-8257253.png)接近于0时，表明网络还需要增大其学习比重，因为其还没有学习到这个中心点，此时![img](pics/clip_image397-8257246.png)就会比较大。
 
-​      而当![img](pics/clip_image400.png)时，若该点是靠近关键点的点，如果此时预测值![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image394.png)的值接近于1，![img](pics/clip_image402.png)的值就会接近于0，并且![img](pics/clip_image404.png)的值也较小接近于0，但是这种靠近关键点的点如果其值较大，反而会影响中心点的判断，所以![img](pics/clip_image406.png)会将损失比重增大一些，从而防止其值过大，从而影响对中心点的判断。如果预测值较小，由于中心点周围的点也并不是直接都为0，所以![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image402.png)的值就会较大，从而使其在训练中加大损失比重，提高该点的预测值。
+​      而当![img](pics/clip_image400.png)时，若该点是靠近关键点的点，如果此时预测值![img](pics/clip_image394-8257261.png)的值接近于1，![img](pics/clip_image402.png)的值就会接近于0，并且![img](pics/clip_image404.png)的值也较小接近于0，但是这种靠近关键点的点如果其值较大，反而会影响中心点的判断，所以![img](pics/clip_image406.png)会将损失比重增大一些，从而防止其值过大，从而影响对中心点的判断。如果预测值较小，由于中心点周围的点也并不是直接都为0，所以![img](pics/clip_image402-8257273.png)的值就会较大，从而使其在训练中加大损失比重，提高该点的预测值。
 
 ​      如果这个点不是关键点，并且远离目标中心。此时如果这个点的预测值接近于1，此时说明网络的学习差距较大，此时![img](pics/clip_image408.png)三项的值都会很大，增加其损失比重，使其在后续的学习中减少其预测值。而当其接近于0时，![img](pics/clip_image410.png)的值因为都接近于0，并且![img](pics/clip_image404.png)的值较大，进而进一步减少其预测值。
 
@@ -757,9 +759,9 @@
 
  
 
-​      在测试时遇到如图35右下角的情况，针对一个对象，出现了多个位置接近，置信度接近的重复检测框，由此会给检测带来干扰。出现这种情况有多个影响因素。一是采用的是实时性较好，检测效果较差的简单骨干网络。其提取特征和预测分类的能力有一定限制。二是CenterNet预测中心点的方法有关。CenterNet在预测时会根据骨干网络的输出，寻找热力图的中心点。而其寻找中心点的方法是通过对每个像素进行3![img](pics/clip_image494.png)3的最大值池化。即在3![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image494.png)3的范围内寻找最大值点。因此其在网络回归时不需要使用非极大值抑制。但是当出现一些特殊情况，两个峰之点的距离虽然较近，但是其距离大于3![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image494.png)3的范围，此时可能对一个目标，出现多个预测框的情况。
+​      在测试时遇到如图35右下角的情况，针对一个对象，出现了多个位置接近，置信度接近的重复检测框，由此会给检测带来干扰。出现这种情况有多个影响因素。一是采用的是实时性较好，检测效果较差的简单骨干网络。其提取特征和预测分类的能力有一定限制。二是CenterNet预测中心点的方法有关。CenterNet在预测时会根据骨干网络的输出，寻找热力图的中心点。而其寻找中心点的方法是通过对每个像素进行3![img](pics/clip_image494.png)3的最大值池化。即在3![img](pics/clip_image494-8256882.png)3的范围内寻找最大值点。因此其在网络回归时不需要使用非极大值抑制。但是当出现一些特殊情况，两个峰之点的距离虽然较近，但是其距离大于3![img](pics/clip_image494-8257287.png)3的范围，此时可能对一个目标，出现多个预测框的情况。
 
 ​      因此，该方法引入了软非极大值抑制，从而起到将多个检测框合并为一个检测框。加入后的效果如图35所示。非极大值抑制通过计算检测框之间的IoU即目标检测框的交并比，将交并比大于阈值的两个或多个框合为一个目标。由此解决了网络中因为检测对象出现拖影的情况而造成的单个目标有多个检测框的情况。
 
-​      同时在满足检测的实时性要求下，网络中特征图的尺寸进行了缩小。将输入图像从512![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image494.png)512缩小到了160![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image494.png)160，特征图则从128![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image494.png)128缩小到了40![img](file:////Users/minghao/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_image494.png)40，使其有更快的运算速度。最终在笔记本平台（CPU:i7 6700HQ，GPU：GTX 960M）上对单张图片测试帧率达到了50FPS，对视频检测可以达到60FPS。检测单张图片的速度比检测视频的速度慢的原因是，检测单张图片每次网络运行完成之后，需要重新地在计算机地硬盘中检索图片所对应的地址和名称，由此需要花费大量的时间。而检测视频只需要一次性将视频读入，进行检测时，将视频中的每一帧图像放入网络中进行运算即可，不用反复的读取图片，由此会出现检测视频更快的情况。但在实际检测中通常是对当前的摄像头所采集到的视频和图片进行处理，所以处理速度还和摄像头的采集的参数有关。视频检测虽然更快，但是其需要存储空间也越大，在一些嵌入式平台上，是无法提供这样的存储空间的。所以视屏检测和图片检测各有优劣，本实验在视频和图像检测上均进行了实验，得到了本文中所提到的结果。
+​      同时在满足检测的实时性要求下，网络中特征图的尺寸进行了缩小。将输入图像从512![img](pics/clip_image494-8257291.png)512缩小到了160![img](pics/clip_image494-8257299.png)160，特征图则从128![img](pics/clip_image494-8257303.png)128缩小到了40![img](pics/clip_image494-8257308.png)40，使其有更快的运算速度。最终在笔记本平台（CPU:i7 6700HQ，GPU：GTX 960M）上对单张图片测试帧率达到了50FPS，对视频检测可以达到60FPS。检测单张图片的速度比检测视频的速度慢的原因是，检测单张图片每次网络运行完成之后，需要重新地在计算机地硬盘中检索图片所对应的地址和名称，由此需要花费大量的时间。而检测视频只需要一次性将视频读入，进行检测时，将视频中的每一帧图像放入网络中进行运算即可，不用反复的读取图片，由此会出现检测视频更快的情况。但在实际检测中通常是对当前的摄像头所采集到的视频和图片进行处理，所以处理速度还和摄像头的采集的参数有关。视频检测虽然更快，但是其需要存储空间也越大，在一些嵌入式平台上，是无法提供这样的存储空间的。所以视屏检测和图片检测各有优劣，本实验在视频和图像检测上均进行了实验，得到了本文中所提到的结果。
 
